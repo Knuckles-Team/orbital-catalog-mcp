@@ -19,7 +19,7 @@ client owns that header, retries and the cadence (SCION-SOURCE-INGEST
 lifecycle); the connector holds no cache of its own. Each GP object becomes
 one :SpaceObject fact of the medulla geospatial-v1 vocabulary through the
 declared source mapping (:mod:`orbital_catalog_mcp.connector_sources`); the
-connector never re-declares a domain class
+connector never redeclares a domain class
 (CONN-ORBITAL-CATALOG-MCP-R001/R002).
 """
 
@@ -54,7 +54,9 @@ class Api:
         """
         if not _GROUP_NAME.match(group):
             raise ValueError(f"group {group!r} is not a CelesTrak catalog group name")
-        return self._http.get(GP_CATALOG_PATH, params={"GROUP": group, "FORMAT": "json"}).json()
+        return self._http.get(
+            GP_CATALOG_PATH, params={"GROUP": group, "FORMAT": "json"}
+        ).json()
 
     def get_satcat_records(self, group: str) -> str:
         """GET /satcat/records.php?GROUP=<group>&FORMAT=CSV: read one CelesTrak SATCAT group as CSV.
@@ -65,4 +67,6 @@ class Api:
         """
         if not _GROUP_NAME.match(group):
             raise ValueError(f"group {group!r} is not a CelesTrak catalog group name")
-        return self._http.get(SATCAT_RECORDS_PATH, params={"GROUP": group, "FORMAT": "CSV"}).text
+        return self._http.get(
+            SATCAT_RECORDS_PATH, params={"GROUP": group, "FORMAT": "CSV"}
+        ).text

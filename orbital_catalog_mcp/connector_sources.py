@@ -2,7 +2,7 @@
 
 The CelesTrak GP stream maps onto the medulla geospatial-v1 vocabulary: one
 catalogued object becomes one :SpaceObject (MEDULLA-GEOSPATIAL-R001) through
-the `ontology_class` hint, never by re-declaring the class here. The declared
+the `ontology_class` hint, never by redeclaring the class here. The declared
 field carries the catalog mark (:registeredMark from the record's OBJECT_ID —
 the entity-resolution key, MEDULLA-GEOSPATIAL-R004); the element sets
 propagate natively in the engine at certification time from the record's

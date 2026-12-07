@@ -13,7 +13,7 @@ is required.
 
 Each GP catalog object becomes one `SpaceObject` fact of the medulla
 geospatial-v1 vocabulary through the declared source mapping — the connector
-never re-declares a domain class, models catalogued objects only (never
+never redeclares a domain class, models catalogued objects only (never
 people), and leaves bounded sweeps, durable receipts, the retention window
 and SGP4 propagation to the SDK, the engine and the vocabulary. See
 `specs/orbital-catalog-mcp/`.

@@ -54,7 +54,15 @@ def test_satcat_records_read_their_document() -> None:
 @pytest.mark.spec("CONN-ORBITAL-CATALOG-MCP-R001")
 @pytest.mark.parametrize(
     "group",
-    ["../etc/passwd", "star link", "", "star/link", ".hidden", "group?x=1", "group#frag"],
+    [
+        "../etc/passwd",
+        "star link",
+        "",
+        "star/link",
+        ".hidden",
+        "group?x=1",
+        "group#frag",
+    ],
 )
 def test_a_group_name_outside_the_celestrak_character_set_refuses(group: str) -> None:
     api = Api(MagicMock())
@@ -92,7 +100,7 @@ def test_the_ontology_declares_only_sync_bookkeeping() -> None:
         ":Track a",
         ":Person a",
     ):
-        assert domain_class not in body, f"the connector re-declares {domain_class}"
+        assert domain_class not in body, f"the connector redeclares {domain_class}"
 
 
 # spec: CONN-ORBITAL-CATALOG-MCP-R004
