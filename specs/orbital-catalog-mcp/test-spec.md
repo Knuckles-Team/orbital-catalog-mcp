@@ -12,3 +12,12 @@
 SDK-generated behavior tests (fleet name, content, ontology, source, startup,
 version) run from the SDK pytest plugin in any environment that installs it;
 this repository copies none of them.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-ORBITAL-CATALOG-MCP-R001` | CONN-ORBITAL-CATALOG-MCP-R001 (a group name outside the character set raises before any request; the contract names it UNKNOWN_GROUP) | n/a: the SDK client owns the HTTP dependency | n/a: the tools hold no shared state | n/a: one read returns one document or an error | n/a: each read is a GET and safe to repeat | n/a: the connector sets no timeout or cadence of its own | n/a: the catalogs are public documents read with no credential | n/a: the tools hold no stored data |
+| `CONN-ORBITAL-CATALOG-MCP-R002` | CONN-ORBITAL-CATALOG-MCP-R001 (the source tool raises on a bad group name) | CONN-ORBITAL-CATALOG-MCP-R001 (the source reads through the catalog tool) | n/a: the SDK source lifecycle owns sweeps | n/a: the SDK source lifecycle owns receipts and checkpoints | n/a: the SDK source lifecycle owns replay | n/a: the SDK source lifecycle bounds each sweep | n/a: the source reads a public catalog | n/a: the declaration is static data and the engine owns retention |
+| `CONN-ORBITAL-CATALOG-MCP-R003` | n/a: the ontology file takes no input | CONN-ORBITAL-CATALOG-MCP-R002 (the domain class comes from the source hint) | n/a: the ontology file is static | n/a: the ontology file loads whole | n/a: the ontology file is static | n/a: no I/O beyond a file read | n/a: the ontology holds no credential or data | CONN-ORBITAL-CATALOG-MCP-R003 (a domain class in this file fails the test) |
+| `CONN-ORBITAL-CATALOG-MCP-R004` | CONN-ORBITAL-CATALOG-MCP-R004 (a person class in a declaration fails the test) | n/a: the check reads local declarations | n/a: the check is static | n/a: the check reads local declarations | n/a: the check is a pure read | n/a: no I/O beyond file reads | CONN-ORBITAL-CATALOG-MCP-R004 (no person subject exists to authorize) | CONN-ORBITAL-CATALOG-MCP-R002 (a changed mapping reruns the same check) |

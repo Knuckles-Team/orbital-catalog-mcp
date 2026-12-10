@@ -50,3 +50,44 @@ this connector maps onto is owned by medulla (MEDULLA-GEOSPATIAL); the
 adapter family convention is owned by scion-sdk
 (SCION-SOURCE-INGEST-R018). This spec owns this connector's behavior against
 those contracts.
+
+## User Scenarios & Testing
+
+### User Story 1 - Read a catalog group (Priority: P1)
+
+An operator reads one catalog group as the GP document or as the SATCAT records.
+
+**Acceptance Scenarios**:
+
+1. **Given** the group name `stations`, **When** the GP tool runs, **Then** the reply holds that group's GP objects under the key `items`.
+2. **Given** the group name `starlink`, **When** the SATCAT tool runs, **Then** the reply is that group's SATCAT records as CSV text.
+3. **Given** a name outside the catalog character set, **When** either tool runs, **Then** it raises a ValueError before any request, and the contract names the refusal `UNKNOWN_GROUP`.
+
+### User Story 2 - Ingest catalogued objects (Priority: P1)
+
+The SDK sweeps the declared source and lands each object as a `SpaceObject`.
+
+**Acceptance Scenarios**:
+
+1. **Given** the declared source, **When** the SDK loads it, **Then** each object maps onto `SpaceObject` with its catalog mark as `registeredMark`.
+
+### User Story 3 - Objects, never people (Priority: P2)
+
+A reviewer checks that no declaration models a person.
+
+**Acceptance Scenarios**:
+
+1. **Given** the sources, locations and ontology, **When** the check runs, **Then** none names a person class.
+
+### Edge Cases
+
+- A group name with a path separator, query, fragment or space raises and sends no request.
+- An empty group name raises.
+- A group name that starts with a dot raises.
+- The SATCAT read returns text, not parsed rows.
+
+## Assumptions
+
+- The catalogs stay public documents that need no credential.
+- The geospatial vocabulary stays owned by medulla and the sweep lifecycle by the SDK.
+- The GP document carries the catalog mark in `OBJECT_ID`.
