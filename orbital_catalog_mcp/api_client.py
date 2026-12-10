@@ -31,7 +31,7 @@ from typing import Any
 # A CelesTrak group name: alphanumerics with hyphens and underscores
 # (stations, starlink, gps-ops, weather, noaa, active). The character set
 # is the path-injection guard: nothing outside it reaches the URL.
-_GROUP_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+_GROUP_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 
 GP_CATALOG_PATH = "/NORAD/elements/gp.php"
 SATCAT_RECORDS_PATH = "/satcat/records.php"
@@ -52,11 +52,14 @@ class Api:
         (MEDULLA-GEOSPATIAL-R003). Read-only: the catalog is a public
         document; a name outside the CelesTrak character set refuses.
         """
-        if not _GROUP_NAME.match(group):
+        if not _GROUP_NAME.fullmatch(group):
             raise ValueError(f"group {group!r} is not a CelesTrak catalog group name")
-        return self._http.get(
+        elements = self._http.get(
             GP_CATALOG_PATH, params={"GROUP": group, "FORMAT": "json"}
         ).json()
+        # The OMM document is a bare JSON array; the declared source reads its
+        # records from `items`, so the array is served under that key.
+        return {"items": elements}
 
     def get_satcat_records(self, group: str) -> str:
         """GET /satcat/records.php?GROUP=<group>&FORMAT=CSV: read one CelesTrak SATCAT group as CSV.
@@ -65,7 +68,7 @@ class Api:
         owner that file each catalogued object under its class. Read-only:
         a name outside the CelesTrak character set refuses.
         """
-        if not _GROUP_NAME.match(group):
+        if not _GROUP_NAME.fullmatch(group):
             raise ValueError(f"group {group!r} is not a CelesTrak catalog group name")
         return self._http.get(
             SATCAT_RECORDS_PATH, params={"GROUP": group, "FORMAT": "CSV"}

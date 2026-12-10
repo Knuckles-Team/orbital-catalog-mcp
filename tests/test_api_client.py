@@ -28,13 +28,15 @@ def _source_entries(sources: tuple[dict[str, Any], ...]) -> list[dict[str, Any]]
 @pytest.mark.spec("CONN-ORBITAL-CATALOG-MCP-R001")
 def test_gp_catalog_reads_its_document() -> None:
     http = MagicMock()
+    http.get.return_value.json.return_value = [{"OBJECT_ID": "1998-067A"}]
     api = Api(http)
 
-    api.get_gp_catalog("stations")
+    document = api.get_gp_catalog("stations")
 
     http.get.assert_called_once_with(
         "/NORAD/elements/gp.php", params={"GROUP": "stations", "FORMAT": "json"}
     )
+    assert document == {"items": [{"OBJECT_ID": "1998-067A"}]}
 
 
 # spec: CONN-ORBITAL-CATALOG-MCP-R001
@@ -62,6 +64,7 @@ def test_satcat_records_read_their_document() -> None:
         ".hidden",
         "group?x=1",
         "group#frag",
+        "stations\n",
     ],
 )
 def test_a_group_name_outside_the_celestrak_character_set_refuses(group: str) -> None:
