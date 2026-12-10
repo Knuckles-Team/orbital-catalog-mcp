@@ -1,0 +1,28 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/orbital-catalog#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# orbital-catalog-mcp ontology — this connector's OWN admin/lifecycle record.
+# It does NOT redeclare the geospatial domain classes: the CelesTrak GP stream
+# maps onto medulla's geospatial-v1 :SpaceObject (geospatial-v1.ttl,
+# MEDULLA-GEOSPATIAL-R001) through `orbital_catalog_mcp.connector_sources`'s
+# `ontology_class` hint — never by duplicating the class here. See
+# CONN-ORBITAL-CATALOG-MCP-R002 and the binding contracts: medulla
+# specs/geospatial-world-model/contracts/connector-geospatial-mapping.md and
+# scion-sdk specs/scion-source-ingest/contracts/geospatial-live-feed.md.
+#
+# Ethics boundary: this connector models catalogued objects only — no stream
+# maps onto a person class and no record names a natural person as its
+# subject (CONN-ORBITAL-CATALOG-MCP-R004).
+
+:OrbitalCatalogSyncRun a owl:Class ;
+    rdfs:subClassOf core:Event ;
+    rdfs:label "Orbital Catalog Sync Run" ;
+    rdfs:comment "One bounded sweep of a CelesTrak catalog group: a durable record of the ask and its checkpoint, not the ingested data itself." .
+
+:syncsStream a owl:ObjectProperty ;
+    rdfs:label "syncs stream" ;
+    rdfs:comment "Links an Orbital Catalog SyncRun to the catalog group it swept." ;
+    rdfs:domain :OrbitalCatalogSyncRun ;
+    rdfs:range core:Event .
