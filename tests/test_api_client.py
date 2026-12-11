@@ -7,6 +7,7 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from scion_sdk.exceptions import RefusalError
 
 from orbital_catalog_mcp.api_client import Api
 from orbital_catalog_mcp.connector_contracts import LOCATIONS
@@ -69,10 +70,12 @@ def test_satcat_records_read_their_document() -> None:
 )
 def test_a_group_name_outside_the_celestrak_character_set_refuses(group: str) -> None:
     api = Api(MagicMock())
-    with pytest.raises(ValueError):
+    with pytest.raises(RefusalError) as caught:
         api.get_gp_catalog(group)
-    with pytest.raises(ValueError):
+    assert caught.value.reason == "UNKNOWN_GROUP"
+    with pytest.raises(RefusalError) as caught:
         api.get_satcat_records(group)
+    assert caught.value.reason == "UNKNOWN_GROUP"
 
 
 # spec: CONN-ORBITAL-CATALOG-MCP-R002

@@ -61,7 +61,7 @@ An operator reads one catalog group as the GP document or as the SATCAT records.
 
 1. **Given** the group name `stations`, **When** the GP tool runs, **Then** the reply holds that group's GP objects under the key `items`.
 2. **Given** the group name `starlink`, **When** the SATCAT tool runs, **Then** the reply is that group's SATCAT records as CSV text.
-3. **Given** a name outside the catalog character set, **When** either tool runs, **Then** it raises a ValueError before any request, and the contract names the refusal `UNKNOWN_GROUP`.
+3. **Given** a name outside the catalog character set, **When** either tool runs, **Then** it raises the typed-refusal exception `RefusalError` before any request, and the contract names the refusal `UNKNOWN_GROUP`.
 
 ### User Story 2 - Ingest catalogued objects (Priority: P1)
 
