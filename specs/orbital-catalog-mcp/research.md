@@ -59,9 +59,9 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Decisions
 
-- D-1: The contract names the typed code, and the code raises a plain ValueError.
+- D-1: The contract names the typed code, and the code raises a plain ValueError. (Superseded by CONN-ORBITAL-CATALOG-MCP-R005: SDK 0.16 ships `RefusalError`, so the declared refusal now rides the typed-refusal exception and carries its code.)
 - D-2: The contract result fields describe the objects inside `items`, and the declaration reads that path.
-- D-3: The connector keeps the contract code as a declared name and raises plain exceptions, because the SDK offers no code mapping.
+- D-3: The connector keeps the contract code as a declared name and raises plain exceptions, because the SDK offers no code mapping. (Superseded by CONN-ORBITAL-CATALOG-MCP-R005: SDK 0.16 ships `RefusalError`, so the declared refusal now rides the typed-refusal exception and carries its code.)
 - D-4: The index note says the rows are checked by name only, and the plan cites no unverified sub-row.
 
 ## SDK refusal mapping

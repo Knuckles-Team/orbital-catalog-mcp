@@ -28,6 +28,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from scion_sdk.exceptions import RefusalError
+
 # A CelesTrak group name: alphanumerics with hyphens and underscores
 # (stations, starlink, gps-ops, weather, noaa, active). The character set
 # is the path-injection guard: nothing outside it reaches the URL.
@@ -53,7 +55,10 @@ class Api:
         document; a name outside the CelesTrak character set refuses.
         """
         if not _GROUP_NAME.fullmatch(group):
-            raise ValueError(f"group {group!r} is not a CelesTrak catalog group name")
+            raise RefusalError(
+                "UNKNOWN_GROUP",
+                f"group {group!r} is not a CelesTrak catalog group name",
+            )
         elements = self._http.get(
             GP_CATALOG_PATH, params={"GROUP": group, "FORMAT": "json"}
         ).json()
@@ -69,7 +74,10 @@ class Api:
         a name outside the CelesTrak character set refuses.
         """
         if not _GROUP_NAME.fullmatch(group):
-            raise ValueError(f"group {group!r} is not a CelesTrak catalog group name")
+            raise RefusalError(
+                "UNKNOWN_GROUP",
+                f"group {group!r} is not a CelesTrak catalog group name",
+            )
         return self._http.get(
             SATCAT_RECORDS_PATH, params={"GROUP": group, "FORMAT": "CSV"}
         ).text
